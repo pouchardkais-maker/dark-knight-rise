@@ -66,7 +66,7 @@ export function renderAuth() {
   return h('div', { class: 'auth' },
     h('img', { class: 'auth-logo', src: 'icons/icon-192.png', alt: '' }),
     h('h1', { class: 'brand big' }, 'Dark Knight Rise'),
-    h('p', { class: 'muted tagline' }, 'Chaque série compte.'),
+    h('p', { class: 'muted tagline' }, 'La nuit appartient à ceux qui s\'entraînent.'),
     form,
   );
 }
