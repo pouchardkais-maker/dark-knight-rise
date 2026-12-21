@@ -1,13 +1,13 @@
 // Petits outils d'interface : création d'éléments, fenêtres, messages.
 
-export const BAT_PATH = 'M0,-9 L5,-24 L9,-11 Q12,-13 17,-13 Q62,-11 112,-36 Q94,-16 76,14 Q64,0 46,3 Q22,10 0,38 Q-22,10 -46,3 Q-64,0 -76,14 Q-94,-16 -112,-36 Q-62,-11 -17,-13 Q-12,-13 -9,-11 L-5,-24 Z';
+export const BAT_PATH = 'M0,-14 L4.5,-27 L8,-15 Q11,-15 15,-13 Q62,-12 120,-34 Q103,-18 88,10 Q76,-2 58,0 Q28,4 0,38 Q-28,4 -58,0 Q-76,-2 -88,10 Q-103,-18 -120,-34 Q-62,-12 -15,-13 Q-11,-15 -8,-15 L-4.5,-27 Z';
 
 /** Chauve souris maison (dessin original). */
 export function batSvg(cls = 'bat') {
   const span = document.createElement('span');
   span.className = cls;
   span.setAttribute('aria-hidden', 'true');
-  span.innerHTML = `<svg viewBox="-116 -28 232 70"><path d="${BAT_PATH}"/></svg>`;
+  span.innerHTML = `<svg viewBox="-123 -30 246 70"><path d="${BAT_PATH}"/></svg>`;
   return span;
 }
 
