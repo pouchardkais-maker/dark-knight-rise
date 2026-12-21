@@ -1,6 +1,6 @@
 // Service worker : l'appli s'ouvre même sans réseau.
 // Change VERSION à chaque mise à jour pour que les téléphones récupèrent la nouvelle version.
-const VERSION = 'dkr-v3';
+const VERSION = 'dkr-v5';
 const SHELL = [
   './',
   './index.html',
