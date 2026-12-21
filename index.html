@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dark Knight Rise</title>
   <meta name="description" content="Suivi d'entraînement musculation">
-  <meta name="theme-color" content="#0a0a0b">
+  <meta name="theme-color" content="#070708">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -18,6 +18,21 @@
   <link rel="modulepreload" href="js/app.js">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="dkr-fire" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe3b0"/>
+        <stop offset="0.3" stop-color="#ffb347"/>
+        <stop offset="0.65" stop-color="#ff6a1a"/>
+        <stop offset="1" stop-color="#a8231a"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-glow"></div>
+    <div class="splash-bat"><svg viewBox="-118 -30 236 72"><path d="M0,-6 L5,-25 L9,-10 Q14,-13 22,-12 Q64,-30 114,-2 Q100,-6 92,-2 Q86,6 84,14 Q74,2 64,4 Q56,10 50,22 Q42,6 30,8 Q22,14 18,28 Q8,26 0,38 Q-8,26 -18,28 Q-22,14 -30,8 Q-42,6 -50,22 Q-56,10 -64,4 Q-74,2 -84,14 Q-86,6 -92,-2 Q-100,-6 -114,-2 Q-64,-30 -22,-12 Q-14,-13 -9,-10 L-5,-25 Z"/></svg></div>
+    <div class="splash-title">Dark Knight Rise</div>
+  </div>
   <div id="app"></div>
   <noscript>Active JavaScript pour utiliser Dark Knight Rise.</noscript>
   <script type="module" src="js/app.js"></script>
