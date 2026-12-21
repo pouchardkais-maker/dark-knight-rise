@@ -125,7 +125,25 @@ document.addEventListener('sheetclosed', () => { if (pendingRender) onStoreChang
 
 window.addEventListener('hashchange', render);
 
+function hideSplash() {
+  const el = document.getElementById('splash');
+  if (!el) return;
+  const wait = Math.max(0, 1300 - performance.now());
+  setTimeout(() => {
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 500);
+  }, wait);
+}
+
 async function boot() {
+  try {
+    await bootInner();
+  } finally {
+    hideSplash();
+  }
+}
+
+async function bootInner() {
   try {
     await store.init();
   } catch (e) {
