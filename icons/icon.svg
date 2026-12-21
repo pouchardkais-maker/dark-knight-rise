@@ -1,52 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
-      <stop offset="0" stop-color="#1a1b1f"/>
-      <stop offset="0.6" stop-color="#0d0e10"/>
-      <stop offset="1" stop-color="#050506"/>
+    <radialGradient id="bg" cx="50%" cy="46%" r="72%">
+      <stop offset="0" stop-color="#17161a"/>
+      <stop offset="0.6" stop-color="#0b0b0c"/>
+      <stop offset="1" stop-color="#040405"/>
     </radialGradient>
-    <linearGradient id="flamecol" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#2a0704"/>
-      <stop offset="0.22" stop-color="#9c2a0d"/>
-      <stop offset="0.4" stop-color="#ff8f26"/>
-      <stop offset="0.5" stop-color="#fff0c4"/>
-      <stop offset="0.58" stop-color="#ffc04d"/>
-      <stop offset="0.7" stop-color="#f06414"/>
-      <stop offset="0.85" stop-color="#8c1c0a"/>
-      <stop offset="1" stop-color="#2a0603"/>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#d4a94f" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#d4a94f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#f3dc9c"/>
+      <stop offset="0.3" stop-color="#d9b062"/>
+      <stop offset="0.55" stop-color="#a87a35"/>
+      <stop offset="0.8" stop-color="#c99a4c"/>
+      <stop offset="1" stop-color="#6e4c1c"/>
     </linearGradient>
-    <radialGradient id="fade" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#fff"/>
-      <stop offset="0.45" stop-color="#fff" stop-opacity="0.9"/>
-      <stop offset="0.8" stop-color="#fff" stop-opacity="0.25"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="m"><rect x="0" y="0" width="512" height="512" fill="url(#fade)"/></mask>
-    <filter id="tongues" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.028 0.0065" numOctaves="4" seed="11" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -1.15" result="a"/>
-      <feComposite in="SourceGraphic" in2="a" operator="in"/>
-    </filter>
-    <filter id="blur1"><feGaussianBlur stdDeviation="1.2"/></filter>
-    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
-    <filter id="rim" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1c4"/>
+      <stop offset="1" stop-color="#5a3c14"/>
+    </linearGradient>
+    <linearGradient id="brush" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#fff" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="c"><path d="M0,-9 L5,-24 L9,-11 Q12,-13 17,-13 Q62,-11 112,-36 Q94,-16 76,14 Q64,0 46,3 Q22,10 0,38 Q-22,10 -46,3 Q-64,0 -76,14 Q-94,-16 -112,-36 Q-62,-11 -17,-13 Q-12,-13 -9,-11 L-5,-24 Z"/></clipPath>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.8"/></filter>
   </defs>
   <rect width="512" height="512" fill="url(#bg)"/>
-  <!-- lueur de fond -->
-  <ellipse cx="256" cy="262" rx="200" ry="110" fill="#c2380e" opacity="0.3" filter="url(#glow)"/>
-  <!-- langues de feu -->
-  <g mask="url(#m)">
-    <rect x="0" y="40" width="512" height="472" fill="url(#flamecol)" filter="url(#tongues)"/>
-    <rect x="0" y="40" width="512" height="472" fill="url(#flamecol)" filter="url(#tongues)" opacity="0.5" transform="translate(512 0) scale(-1 1)"/>
-  </g>
-  <g fill="#ffd27a">
-    <circle cx="372" cy="104" r="2.3"/><circle cx="402" cy="150" r="1.5" opacity="0.8"/>
-    <circle cx="136" cy="118" r="1.9" opacity="0.9"/><circle cx="108" cy="166" r="1.3" opacity="0.7"/>
-    <circle cx="304" cy="76" r="1.5" opacity="0.7"/><circle cx="210" cy="70" r="1.2" opacity="0.6"/>
-    <circle cx="440" cy="214" r="1.4" opacity="0.6"/><circle cx="74" cy="226" r="1.2" opacity="0.5"/>
-  </g>
-  <g transform="translate(256 256) scale(1.75)">
-    <path d="M0,-6 L5,-25 L9,-10 Q14,-13 22,-12 Q64,-30 114,-2 Q100,-6 92,-2 Q86,6 84,14 Q74,2 64,4 Q56,10 50,22 Q42,6 30,8 Q22,14 18,28 Q8,26 0,38 Q-8,26 -18,28 Q-22,14 -30,8 Q-42,6 -50,22 Q-56,10 -64,4 Q-74,2 -84,14 Q-86,6 -92,-2 Q-100,-6 -114,-2 Q-64,-30 -22,-12 Q-14,-13 -9,-10 L-5,-25 Z" fill="#ff7a22" filter="url(#rim)" opacity="0.95"/>
-    <path d="M0,-6 L5,-25 L9,-10 Q14,-13 22,-12 Q64,-30 114,-2 Q100,-6 92,-2 Q86,6 84,14 Q74,2 64,4 Q56,10 50,22 Q42,6 30,8 Q22,14 18,28 Q8,26 0,38 Q-8,26 -18,28 Q-22,14 -30,8 Q-42,6 -50,22 Q-56,10 -64,4 Q-74,2 -84,14 Q-86,6 -92,-2 Q-100,-6 -114,-2 Q-64,-30 -22,-12 Q-14,-13 -9,-10 L-5,-25 Z" fill="#0a0a0b"/>
+  <circle cx="256" cy="250" r="220" fill="url(#aura)"/>
+  <g transform="translate(256 250) scale(2.0)" filter="url(#sh)">
+    <path d="M0,-9 L5,-24 L9,-11 Q12,-13 17,-13 Q62,-11 112,-36 Q94,-16 76,14 Q64,0 46,3 Q22,10 0,38 Q-22,10 -46,3 Q-64,0 -76,14 Q-94,-16 -112,-36 Q-62,-11 -17,-13 Q-12,-13 -9,-11 L-5,-24 Z" fill="url(#gold)"/>
+    <g clip-path="url(#c)">
+      <rect x="-120" y="-40" width="240" height="80" fill="url(#brush)" transform="rotate(-12)"/>
+      <path d="M-112,-36 Q-62,-11 -17,-13 Q-12,-13 -9,-11 L-5,-24 L0,-9 L5,-24 L9,-11 Q12,-13 17,-13 Q62,-11 112,-36" fill="none" stroke="#fff4cf" stroke-opacity="0.6" stroke-width="1.1"/><path d="M0,-9 L0,38" stroke="#5a3c14" stroke-opacity="0.35" stroke-width="0.8"/>
+    </g>
+    <path d="M0,-9 L5,-24 L9,-11 Q12,-13 17,-13 Q62,-11 112,-36 Q94,-16 76,14 Q64,0 46,3 Q22,10 0,38 Q-22,10 -46,3 Q-64,0 -76,14 Q-94,-16 -112,-36 Q-62,-11 -17,-13 Q-12,-13 -9,-11 L-5,-24 Z" fill="none" stroke="url(#edge)" stroke-width="0.9" stroke-linejoin="miter"/>
   </g>
 </svg>
