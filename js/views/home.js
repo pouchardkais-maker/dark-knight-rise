@@ -1,5 +1,5 @@
 import * as store from '../store.js';
-import { h, svgIcon, sheet, field, toast } from '../ui.js';
+import { h, svgIcon, batSvg, sheet, field, toast } from '../ui.js';
 import { TEMPLATES, TEMPLATE_ORDER, REST_TYPES, EXERCISES, nextTemplate, templateName } from '../data.js';
 import * as st from '../stats.js';
 import { startSession } from './session.js';
@@ -28,7 +28,8 @@ export function renderHome() {
 
   const tpl = TEMPLATES[next];
   view.append(h('section', { class: 'card hero' },
-    h('div', { class: 'eyebrow' }, 'Prochaine séance'),
+    h('div', { class: 'eyebrow accent' }, 'Prochaine séance'),
+    batSvg('hero-bat'),
     h('div', { class: 'hero-title' }, tpl.name),
     h('ol', { class: 'preview' }, tpl.slots.map((sl) => h('li', null,
       h('span', null, sl.choice ? sl.choice.map((k) => EXERCISES[k].name).join(' ou ') : EXERCISES[sl.ex].name),
@@ -36,7 +37,7 @@ export function renderHome() {
     h('button', { class: `btn ${ongoing.length ? 'ghost' : 'primary'} block`, onclick: () => start(next) }, `Commencer ${tpl.short}`),
     h('div', { class: 'row gap' },
       h('button', { class: 'btn ghost grow', onclick: chooseOther }, 'Autre séance'),
-      h('button', { class: 'btn ghost grow', onclick: () => restSheet() }, svgIcon('moon'), 'Repos'),
+      h('button', { class: 'btn ghost grow', onclick: () => restSheet() }, batSvg('btn-bat'), 'Repos'),
     ),
   ));
 

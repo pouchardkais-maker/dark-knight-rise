@@ -1,5 +1,28 @@
 // Petits outils d'interface : création d'éléments, fenêtres, messages.
 
+export const BAT_PATH = 'M0,-6 L5,-25 L9,-10 Q14,-13 22,-12 Q64,-30 114,-2 Q100,-6 92,-2 Q86,6 84,14 Q74,2 64,4 Q56,10 50,22 Q42,6 30,8 Q22,14 18,28 Q8,26 0,38 Q-8,26 -18,28 Q-22,14 -30,8 Q-42,6 -50,22 Q-56,10 -64,4 Q-74,2 -84,14 Q-86,6 -92,-2 Q-100,-6 -114,-2 Q-64,-30 -22,-12 Q-14,-13 -9,-10 L-5,-25 Z';
+
+/** Chauve souris maison (dessin original). */
+export function batSvg(cls = 'bat') {
+  const span = document.createElement('span');
+  span.className = cls;
+  span.setAttribute('aria-hidden', 'true');
+  span.innerHTML = `<svg viewBox="-118 -30 236 72"><path d="${BAT_PATH}"/></svg>`;
+  return span;
+}
+
+/** Animation de fin de séance : battement d'ailes. */
+export function wingsCelebration(text = 'Séance terminée') {
+  const el = h('div', { class: 'celebrate' },
+    h('div', { class: 'celebrate-halo' }),
+    batSvg('celebrate-bat'),
+    h('div', { class: 'celebrate-text' }, text));
+  document.body.append(el);
+  setTimeout(() => el.classList.add('out'), 1500);
+  setTimeout(() => el.remove(), 2000);
+  el.addEventListener('click', () => el.remove());
+}
+
 export function h(tag, attrs, ...children) {
   const el = document.createElement(tag);
   if (attrs) {

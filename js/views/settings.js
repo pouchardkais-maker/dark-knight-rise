@@ -3,7 +3,7 @@ import { h, field, toast, confirmBox } from '../ui.js';
 import { EXERCISES, templateName } from '../data.js';
 import * as st from '../stats.js';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 
 function download(name, content, type) {
   const blob = new Blob([content], { type });

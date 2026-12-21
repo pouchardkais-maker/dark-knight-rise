@@ -1,7 +1,7 @@
 // Point d'entrée : authentification, navigation, coque de l'appli.
 
 import * as store from './store.js';
-import { h, svgIcon } from './ui.js';
+import { h, svgIcon, batSvg } from './ui.js';
 import { renderAuth } from './views/auth.js';
 import { renderHome } from './views/home.js';
 import { renderSession } from './views/session.js';
@@ -55,7 +55,7 @@ function header(route, r) {
   return h('header', { class: 'topbar' },
     r.back
       ? h('button', { class: 'icon-btn', 'aria-label': 'Retour', onclick: () => (history.length > 1 ? history.back() : go('')) }, svgIcon('back'))
-      : h('div', { class: 'brand-mark', 'aria-hidden': 'true' }),
+      : batSvg('brand-mark'),
     h('h1', { class: route.name === '' ? 'brand' : '' }, r.title),
     h('div', { class: 'topbar-actions' },
       local ? null : h('span', { class: `sync-dot ${status}`, title: status === 'ok' ? 'Synchronisé' : status === 'pending' ? 'Envoi en attente' : 'Hors ligne, les données sont gardées sur l\'appareil' }),

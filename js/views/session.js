@@ -1,7 +1,7 @@
 // Saisie d'une séance, en plein écran. Chaque frappe est sauvegardée.
 
 import * as store from '../store.js';
-import { h, svgIcon, sheet, actionSheet, confirmBox, toast } from '../ui.js';
+import { h, svgIcon, sheet, actionSheet, confirmBox, toast, wingsCelebration } from '../ui.js';
 import { TEMPLATES, EXERCISES, templateName } from '../data.js';
 import * as st from '../stats.js';
 import { go } from '../app.js';
@@ -154,6 +154,8 @@ export function renderSession(route) {
 
   function setRow(e, s, si, rec) {
     const badge = h('span', { class: 'set-badge' });
+    let wasPr = false;
+    let armed = false; // pas d'éclat au premier affichage
     const refresh = () => {
       const wv = st.num(s.w) ?? 0, rv = st.num(s.r);
       let isPr = false;
@@ -163,6 +165,12 @@ export function renderSession(route) {
       }
       badge.innerHTML = '';
       if (isPr) badge.append(svgIcon('trophy'));
+      if (isPr && !wasPr && armed) {
+        row.classList.remove('flash');
+        void row.offsetWidth; // relance l'animation
+        row.classList.add('flash');
+      }
+      wasPr = isPr;
       row.classList.toggle('filled', !!rv);
     };
     const wIn = h('input', { type: 'text', inputmode: 'decimal', enterkeyhint: 'next', placeholder: '–', 'aria-label': `Poids série ${si + 1}`,
@@ -173,6 +181,7 @@ export function renderSession(route) {
     if (s.r !== null && s.r !== undefined) rIn.value = String(s.r);
     const row = h('div', { class: 'set-row' }, h('span', { class: 'set-num' }, String(si + 1)), wIn, rIn, badge);
     refresh();
+    armed = true;
     return row;
   }
 
@@ -206,7 +215,8 @@ export function renderSession(route) {
     w.status = 'done';
     store.put('workouts', w);
     store.flush();
-    toast(editingDone ? 'Séance modifiée' : 'Séance enregistrée');
+    if (editingDone) toast('Séance modifiée');
+    else wingsCelebration('Séance terminée');
     go('detail/' + w.id, { replace: true });
   }
 
