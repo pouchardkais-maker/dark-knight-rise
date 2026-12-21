@@ -248,11 +248,14 @@ button.card { cursor: pointer; color: inherit; font: inherit; }
 .btn.small { min-height: 36px; padding: 0 12px; font-size: 14px; }
 .btn.small .icon { width: 16px; height: 16px; }
 .btn .icon { width: 18px; height: 18px; }
-/* Bouton principal : anthracite, liseré et halo de feu */
+/* Bouton principal : métal brossé façon ceinture, halo de feu */
 .btn.primary {
-  background: linear-gradient(180deg, #2c2e34 0%, #1d1e22 100%) padding-box, linear-gradient(90deg, #7a1a0b, #ff7a22 35%, #ffd08a 50%, #ff7a22 65%, #7a1a0b) border-box;
-  border: 1px solid transparent; color: #f1f1f3;
-  box-shadow: 0 0 18px rgba(255, 106, 26, 0.28), 0 0 42px rgba(179, 38, 30, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #c4ae7e 0%, #a38c5e 38%, #85704a 70%, #6c5a3a 100%) padding-box,
+    linear-gradient(180deg, #e0cfa3, #5a4a2f) border-box;
+  border: 1px solid transparent; color: #17130c; text-shadow: 0 1px 0 rgba(255, 240, 210, 0.35);
+  box-shadow: 0 0 18px rgba(255, 106, 26, 0.25), 0 0 42px rgba(179, 38, 30, 0.15), inset 0 1px 0 rgba(255, 248, 225, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
 }
 .btn.primary:active { box-shadow: 0 0 24px rgba(255, 106, 26, 0.5), 0 0 60px rgba(179, 38, 30, 0.3); }
 .btn.ghost { background: linear-gradient(180deg, #222328, #1a1b1f) padding-box, var(--steel) border-box; color: var(--text); }
