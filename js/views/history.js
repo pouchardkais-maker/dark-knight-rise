@@ -41,7 +41,7 @@ function historyRow(w) {
     ? (w.comment || '')
     : w.status !== 'done'
       ? 'En cours'
-      : `${(w.data?.exercises || []).length} exercice${(w.data?.exercises || []).length > 1 ? 's' : ''} · ${st.fmtVol(st.sessionVolume(w))} kg de volume`;
+      : `${w.data?.abs ? 'Abdos ✓ · ' : ''}${(w.data?.exercises || []).length} exercice${(w.data?.exercises || []).length > 1 ? 's' : ''} · ${st.fmtVol(st.sessionVolume(w))} kg de volume`;
   return h('li', { class: `list-row ${isRest ? 'rest' : ''}`, onclick: () => go((w.status === 'in_progress' ? 'seance/' : 'detail/') + w.id) },
     h('div', { class: 'date-badge' }, h('span', null, String(st.parseISO(w.date).getDate())), h('small', null, st.fmtDate(w.date, { weekday: true }).split(' ')[0])),
     h('div', { class: 'grow' },
@@ -91,6 +91,7 @@ export function renderWorkoutDetail(route) {
         h('div', { class: 'tile' }, h('div', { class: 'tile-label' }, 'Volume'), h('div', { class: 'tile-value' }, st.fmtVol(st.sessionVolume(w))), h('div', { class: 'tile-sub' }, 'kg')),
         h('div', { class: 'tile' }, h('div', { class: 'tile-label' }, 'Séries'), h('div', { class: 'tile-value' }, String(st.sessionSetCount(w))), h('div', { class: 'tile-sub' }, 'au total')),
         h('div', { class: 'tile' }, h('div', { class: 'tile-label' }, 'Records'), h('div', { class: 'tile-value' }, String(prs.length)), h('div', { class: 'tile-sub' }, 'battus'))),
+      w.data?.abs ? h('div', { class: 'abs-done' }, svgIcon('check'), 'Abdos') : null,
       w.comment ? h('blockquote', { class: 'comment' }, w.comment) : null,
     ),
     (w.data?.exercises || []).map((e) => {

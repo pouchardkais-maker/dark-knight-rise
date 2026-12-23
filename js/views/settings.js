@@ -3,7 +3,7 @@ import { h, field, toast, confirmBox } from '../ui.js';
 import { EXERCISES, templateName } from '../data.js';
 import * as st from '../stats.js';
 
-export const APP_VERSION = '1.4.0';
+export const APP_VERSION = '1.5.0';
 
 function download(name, content, type) {
   const blob = new Blob([content], { type });
@@ -33,6 +33,7 @@ function csvCell(v) {
 
 function exportCSV() {
   const rows = [['date', 'seance', 'exercice', 'serie', 'poids_kg', 'reps', 'commentaire']];
+  for (const w of st.doneSessions()) if (w.data?.abs) rows.push([w.date, templateName(w.template), 'Abdos', '', '', '', 'fait']);
   for (const w of st.doneSessions()) {
     for (const e of w.data?.exercises || []) {
       st.validSets(e.sets).forEach((s, i) => rows.push([w.date, templateName(w.template), st.exLabel(e), i + 1, String(s.w).replace('.', ','), s.r, i === 0 ? '' : '']));

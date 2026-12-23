@@ -514,3 +514,16 @@ body::after {
   .splash-bat, .splash-glow, .splash-title { animation: none; }
 }
 .preview li span:last-child { white-space: nowrap; }
+
+/* Case Abdos faits */
+.abs-toggle { display: flex; align-items: center; gap: 14px; cursor: pointer; color: inherit; font: inherit; }
+.abs-box {
+  width: 30px; height: 30px; flex: none; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--line-2); background: var(--bg-2); color: var(--accent-ink); transition: background 0.15s, box-shadow 0.15s;
+}
+.abs-box .icon { width: 20px; height: 20px; }
+.abs-toggle.on .abs-box { background: var(--fire); border-color: transparent; box-shadow: 0 0 14px rgba(212, 169, 79, 0.45); }
+.abs-toggle .grow { display: flex; flex-direction: column; }
+.abs-title { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: 0.02em; }
+.abs-done { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--accent); font-size: 14px; font-weight: 600; }
+.abs-done .icon { width: 18px; height: 18px; }
