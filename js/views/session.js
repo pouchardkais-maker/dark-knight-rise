@@ -96,11 +96,28 @@ export function renderSession(route) {
       w.data.exercises.length ? null : h('p', { class: 'muted center' }, 'Aucun exercice. Ajoute en un ci dessous.'),
       w.data.exercises.map((e, i) => exerciseCard(e, i)),
       h('button', { class: 'btn ghost block', onclick: () => pickExercise((ex) => { w.data.exercises.push({ uid: uid(), ...ex, sets: [{ w: null, r: null }, { w: null, r: null }, { w: null, r: null }] }); save(); draw(); }) }, svgIcon('plus'), 'Ajouter un exercice'),
+      absToggle(),
       h('section', { class: 'card' },
         h('div', { class: 'eyebrow' }, 'Ressenti'),
         comment),
       h('button', { class: 'btn primary block big', onclick: finish }, editingDone ? 'Enregistrer' : 'Terminer la séance'),
     );
+  }
+
+  function absToggle() {
+    const btn = h('button', { type: 'button', class: 'card abs-toggle', role: 'switch' });
+    const paint = () => {
+      const on = !!w.data.abs;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      btn.innerHTML = '';
+      btn.append(h('span', { class: 'abs-box' }, on ? svgIcon('check') : null),
+        h('span', { class: 'grow' }, h('span', { class: 'abs-title' }, 'Abdos'),
+          h('span', { class: 'muted small' }, on ? 'Fait' : 'Touche pour cocher')));
+    };
+    btn.onclick = () => { w.data.abs = !w.data.abs; save(); paint(); };
+    paint();
+    return btn;
   }
 
   function exerciseCard(e, i) {
